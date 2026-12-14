@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DET 自习训练营 · 85–100</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #58cc02;
+    --green-dark: #46a302;
+    --green-bg: #d7ffb8;
+    --blue: #1cb0f6;
+    --blue-dark: #1899d6;
+    --blue-bg: #ddf4ff;
+    --red: #ff4b4b;
+    --red-dark: #ea2b2b;
+    --red-bg: #ffdfe0;
+    --orange: #ff9600;
+    --purple: #ce82ff;
+    --purple-dark: #a55eea;
+    --text: #3c3c3c;
+    --muted: #777777;
+    --border: #e5e5e5;
+    --bg: #ffffff;
+    --surface: #f7f7f7;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+    padding-bottom: 130px;
+  }
+
+  /* 顶部导航栏 */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--border);
+    padding: 12px 5%;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mascot-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--green);
+    box-shadow: 0 3px 0 var(--green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 900;
+    margin: 0;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+  .badge-score {
+    background: var(--blue-bg);
+    color: var(--blue-dark);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 99px;
+    border: 1.5px solid #bce8ff;
+  }
+
+  /* 3D 立体按钮系统 */
+  button, select, input[type="number"] {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 14px;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+  }
+  button {
+    cursor: pointer;
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    background: #fff;
+    color: var(--muted);
+    padding: 9px 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    user-select: none;
+  }
+  button:hover:not(:disabled) {
+    background: var(--surface);
+    color: var(--text);
+  }
+  button:active:not(:disabled) {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  button.duo-green {
+    background: var(--green);
+    border-color: var(--green-dark);
+    color: #fff;
+  }
+  button.duo-green:hover:not(:disabled) {
+    background: #61e002;
+    color: #fff;
+  }
+
+  button.duo-blue {
+    background: var(--blue);
+    border-color: var(--blue-dark);
+    color: #fff;
+  }
+  button.duo-blue:hover:not(:disabled) {
+    background: #23beff;
+    color: #fff;
+  }
+
+  button.duo-tab-active {
+    background: var(--blue-bg);
+    border-color: var(--blue);
+    color: var(--blue-dark);
+  }
+
+  button.btn-sm {
+    padding: 6px 11px;
+    font-size: 13px;
+    border-radius: 12px;
+  }
+
+  main {
+    max-width: 840px;
+    margin: 22px auto;
+    padding: 0 16px;
+  }
+
+  /* 每日进度与数据条 */
+  .progress-panel {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    border-radius: 20px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+  .progress-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .duo-bar-wrap {
+    flex: 1;
+    height: 16px;
+    background: #e5e5e5;
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+  }
+  .duo-bar-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 99px;
+    transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+  .duo-bar-fill::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 8px;
+    right: 8px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 99px;
+  }
+  .streak-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 900;
+    font-size: 15px;
+    color: var(--orange);
+    background: #fff5e6;
+    border: 2px solid #ffe0b2;
+    padding: 4px 12px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .stat-box strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--text);
+  }
+  .stat-box span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .stat-box.has-wrong strong { color: var(--red); }
+
+  /* 模式切换选项卡 */
+  .mode-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .mode-nav button {
+    flex: 1 1 auto;
+    min-width: 105px;
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  .badge-count {
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 99px;
+    margin-left: 2px;
+  }
+
+  /* 主练习卡片 */
+  .work-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-bottom-width: 5px;
+    border-radius: 24px;
+    padding: 24px;
+  }
+  .work-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--surface);
+    margin-bottom: 16px;
+  }
+  .unit-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--purple-dark);
+    background: #f5ebff;
+    padding: 5px 12px;
+    border-radius: 10px;
+    text-transform: uppercase;
+  }
+  .jump-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  select, input[type="number"] {
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 10px;
+    outline: none;
+  }
+  select:focus, input[type="number"]:focus {
+    border-color: var(--blue);
+    background: #fff;
+  }
+
+  .task-instruction {
+    font-size: 19px;
+    font-weight: 900;
+    margin: 0 0 14px 0;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* 题目气泡框 */
+  .prompt-area {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .speak-btn {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 16px;
+    padding: 0;
+    font-size: 20px;
+  }
+  .speech-bubble {
+    flex: 1;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    border-radius: 18px;
+    padding: 16px 20px;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.65;
+    color: var(--text);
+    white-space: pre-wrap;
+    position: relative;
+  }
+  .hint-banner {
+    background: #fff8e6;
+    border: 2px solid #ffe4a0;
+    color: #946200;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  /* 输入区 */
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  textarea:focus {
+    background: #fff;
+    border-color: var(--blue);
+  }
+  .input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .muted { color: var(--muted); font-size: 13px; font-weight: 700; }
+
+  #clock {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--orange);
+    background: #fff5e6;
+    padding: 4px 12px;
+    border-radius: 10px;
+    border: 2px solid #ffe0b2;
+  }
+
+  /* 底部多邻国式反馈抽屉 */
+  .feedback-drawer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: #fff;
+    border-top: 2px solid var(--border);
+    padding: 18px 5%;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s;
+  }
+  .feedback-drawer.state-good {
+    background: var(--green-bg);
+    border-top-color: #b8f28a;
+  }
+  .feedback-drawer.state-bad {
+    background: var(--red-bg);
+    border-top-color: #ffb8b8;
+  }
+  .drawer-inner {
+    max-width: 840px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .feedback-msg {
+    flex: 1;
+    min-width: 240px;
+  }
+  .feedback-title {
+    font-size: 19px;
+    font-weight: 900;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .state-good .feedback-title { color: var(--green-dark); }
+  .state-bad .feedback-title { color: var(--red-dark); }
+
+  /* 逐词对比标签 */
+  .diff-tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .tok {
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .tok-ok { background: rgba(88, 204, 2, 0.18); color: #2b6cb0; color: var(--green-dark); }
+  .tok-err { background: rgba(255, 75, 75, 0.2); color: var(--red-dark); text-decoration: line-through; }
+  .tok-fix { background: #fff; color: var(--text); border: 1.5px solid #ffb8b8; }
+
+  .drawer-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .drawer-actions button.main-cta {
+    min-width: 145px;
+    padding: 13px 24px;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+  }
+  button.duo-red {
+    background: var(--red);
+    border-color: var(--red-dark);
+    color: #fff;
+  }
+
+  .ref-box {
+    margin-top: 12px;
+    background: var(--blue-bg);
+    border: 2px solid #bce8ff;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0c5478;
+    white-space: pre-wrap;
+  }
+
+  input[type=file] { display: none; }
+
+  @media (max-width: 640px) {
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    .speech-bubble { font-size: 18px; padding: 14px; }
+    textarea { font-size: 18px; min-height: 105px; }
+    .work-card { padding: 16px; }
+    .drawer-actions { width: 100%; justify-content: flex-end; }
+    .drawer-actions button.main-cta { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="mascot-badge">🦉</div>
+      <div>
+        <h1>DET 自习训练营 <span class="badge-score">85–100 冲刺</span></h1>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="export" class="btn-sm">导出进度</button>
+      <button id="import" class="btn-sm">导入进度</button>
+      <input id="file" type="file" accept=".json">
+      <button id="reset" class="btn-sm">清空</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="progress-panel">
+    <div class="progress-top">
+      <span class="muted" style="white-space:nowrap">今日目标 <strong id="today-txt" style="color:var(--green-dark)">0/25</strong></span>
+      <div class="duo-bar-wrap">
+        <div class="duo-bar-fill" id="bar" style="width:0%"></div>
+      </div>
+      <div class="streak-pill" title="当前连续答对次数">🔥 <span id="streak-num">0</span> 连击</div>
+    </div>
+    <div class="stats-grid" id="stats"></div>
+  </div>
+
+  <nav class="mode-nav" id="nav">
+    <button data-mode="copy">✍️ 句子临摹</button>
+    <button data-mode="gap">🧩 句子填空</button>
+    <button data-mode="paragraph">📄 段落填空</button>
+    <button data-mode="writing">🚀 写作迁移</button>
+    <button data-mode="review">📕 错题本 <span class="badge-count" id="wrong-badge" hidden>0</span></button>
+  </nav>
+
+  <div class="work-card" id="work"></div>
+
+  <p class="muted" style="text-align:center;margin-top:16px">
+    快捷键：<strong>Enter</strong> 检查 / 下一题 · <strong>Ctrl+Enter</strong> 提交多行写作 · 记录自动保存在本地浏览器
+  </p>
+</main>
+
+<div class="feedback-drawer" id="drawer">
+  <div class="drawer-inner">
+    <div class="feedback-msg" id="feedback-area">
+      <span class="muted" id="storage-tip">先求准确拼写与标点，再逐步提升打字速度</span>
+    </div>
+    <div class="drawer-actions">
+      <button id="prev">← 上一题</button>
+      <button id="next">跳过 →</button>
+      <button id="check" class="duo-green main-cta">检查答案</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const S = [
+  "The teacher explained the lesson clearly.","Students should arrive at school on time.","I borrowed a book from the library.","The exam was more difficult than I expected.","Please complete your homework before Friday.","She is preparing for an important test.","Our classroom is on the second floor.","He made several mistakes in his report.","The school provides free lunch for students.","We discussed the problem in small groups.","My favorite subject is science.","The lecture lasted for an hour.","You need to improve your spelling.","The student raised his hand to ask a question.","I took notes during the class.","The library is closed on Sundays.","She received a good grade in English.","We learned how to solve the problem.","The course includes several practical activities.","He forgot to bring his notebook.","The teacher gave us useful advice.","I practice English every morning.","The students are working on a project.","We have a short break between classes.","Reading helps me learn new words.","The answer depends on the information provided.","Please follow the instructions carefully.","She studies hard to achieve her goal.","The school organized a sports event.","He is interested in learning about history.","I need more time to finish this task.","The professor answered our questions.","The class begins at nine o'clock.","We shared our ideas with each other.","The assignment requires careful research.","She improved her reading skills through practice.","The teacher asked us to write a paragraph.","I found the explanation easy to understand.","The students collected information online.","He passed the exam last week.","We reviewed the material before the test.","The book contains many useful examples.","I prefer studying in a quiet place.","The lesson focuses on basic grammar.","She attends an English course twice a week.","The university offers different programs.","We should check our answers before submitting them.","The student forgot the correct formula.","Learning a language takes time and effort.","Education can create better opportunities.",
+  "I usually wake up at seven.","She brushes her teeth after breakfast.","My brother walks to school every day.","We bought some fresh vegetables yesterday.","He forgot to lock the front door.","The kitchen is clean and bright.","I need to wash my clothes tonight.","She is waiting for the bus.","The supermarket closes at ten.","We had dinner together at home.","He spends an hour reading every evening.","Please turn off the lights.","I left my keys on the table.","The room was full of people.","She made a cup of tea.","My parents are busy during the week.","We often visit our grandparents.","The children are playing outside.","I prefer cooking at home.","He cleaned his room before lunch.","The food smells delicious.","She put the milk in the fridge.","I usually carry a bottle of water.","The shop sells fruit and bread.","We need to buy some eggs.","He wears a jacket in winter.","My sister takes a shower every morning.","The family lives in a small apartment.","I received a message from my friend.","She paid for the meal in cash.","The weather was cold this morning.","We watched a movie last night.","He opened the window to get fresh air.","I forgot my umbrella at home.","The train arrived ten minutes late.","She chose a comfortable pair of shoes.","We spent the afternoon at the park.","The baby was sleeping quietly.","I have enough money for the ticket.","He helped his mother prepare dinner.","The street is busy in the morning.","She enjoys spending time with her family.","I am looking for my phone.","The restaurant serves breakfast until eleven.","We moved to a new house last month.","He put the books on the shelf.","The bus stop is near my home.","I always check the weather before leaving.","She bought a gift for her brother.","A daily routine helps me stay organized.",
+  "A woman is sitting on a bench.","Two children are playing with a ball.","A man is wearing a blue shirt.","There is a dog under the table.","Several people are walking along the street.","A girl is holding a red umbrella.","The boy is riding a bicycle.","A family is having a picnic.","The sun is shining brightly.","There are some trees behind the house.","A woman is carrying a shopping bag.","The man is looking at his phone.","A child is drawing a picture.","Two friends are talking in a cafe.","The floor is covered with leaves.","A bird is sitting on a branch.","The mountains are covered with snow.","A bus is parked beside the road.","The girl has long brown hair.","A group of students are sitting in a classroom.","The man is cutting some vegetables.","There is a clock above the door.","A woman is standing next to a window.","The children seem happy and excited.","A cat is lying on the sofa.","The street looks clean and quiet.","A boy is throwing a ball.","The woman is reading a newspaper.","Some boats are floating on the lake.","The sky is full of dark clouds.","A man is fixing his bicycle.","The table is covered with food.","A girl is feeding a small dog.","Two people are crossing the road.","The building has large glass windows.","A worker is painting the wall.","The people are wearing warm clothes.","A woman is taking a photograph.","The flowers are growing near the fence.","A child is climbing the stairs.","The man is standing in front of a shop.","There are several chairs around the table.","A woman is washing dishes in the kitchen.","The boy is smiling at the camera.","A group of people are exercising outdoors.","The road leads to a small village.","A man is pushing a shopping cart.","The woman seems to be enjoying the music.","The scene looks peaceful and relaxing.","The picture shows a busy public place.",
+  "Regular exercise is good for your health.","Drinking enough water is important.","He plays basketball with his friends.","She goes running three times a week.","A healthy diet includes fruit and vegetables.","I felt tired after the match.","The doctor advised him to rest.","Sleep helps the body recover.","We should avoid eating too much sugar.","The team practiced before the competition.","He injured his leg during training.","She wants to improve her physical fitness.","Walking is a simple form of exercise.","The players worked together to win.","I enjoy swimming in summer.","The coach taught us a new skill.","He was nervous before the game.","She finished the race in first place.","Exercise can reduce stress.","I need to get more sleep.","The hospital is near the station.","He takes a break when he feels tired.","The athlete trains every day.","We should warm up before exercising.","She felt better after a good night's sleep.","The team lost its final match.","He learned from his mistakes.","A balanced diet gives us energy.","The gym is open every day.","She joined a local sports club.","I prefer outdoor activities.","The player showed great patience.","He recovered from his injury.","The children enjoy playing football.","We need to protect ourselves from the sun.","She has a headache today.","The doctor checked his temperature.","I try to stay active during the holidays.","The competition attracted many young athletes.","He improved his performance through practice.","Healthy habits are important for everyone.","She feels relaxed after doing yoga.","The coach encouraged the players.","We celebrated our team's victory.","He decided to change his eating habits.","Too much screen time can affect sleep.","The runners followed the same route.","She set a clear fitness goal.","Sports teach us how to work as a team.","Taking care of your health should be a priority.",
+  "We traveled to Beijing by train.","The airport was crowded with passengers.","She booked a hotel near the beach.","The journey took three hours.","I bought a ticket at the station.","The flight was delayed by bad weather.","He packed his clothes into a suitcase.","We visited a famous museum.","The driver stopped at a red light.","She asked for directions to the hotel.","The city has a good public transport system.","I enjoy exploring new places.","The road was closed for repairs.","We took many photos during the trip.","He missed the last bus home.","The train leaves at six in the morning.","She carried her passport in her bag.","The hotel room was comfortable.","We walked around the old town.","The guide explained the history of the building.","Traveling helps people understand different cultures.","The beach was full of tourists.","I prefer taking the subway to driving.","The taxi arrived outside the hotel.","We planned our trip in advance.","The restaurant was recommended by a local person.","She enjoyed the beautiful view.","The bus was too crowded to find a seat.","He checked the map before leaving.","We spent two days in the city.","The museum offers free admission on Mondays.","The trip was an unforgettable experience.","I need to exchange some money.","The village is surrounded by mountains.","She bought a souvenir for her family.","The traffic was heavy during rush hour.","We reached our destination safely.","He rented a bicycle to explore the area.","The park is within walking distance.","The weather changed suddenly during our trip.","We waited in line for the tickets.","She prefers traveling with friends.","The island is famous for its beaches.","The train station is easy to find.","He asked about the price of the ticket.","We stayed at a small hotel.","The city attracts visitors from around the world.","I learned a lot from the journey.","Public transport can reduce traffic problems.","Travel requires careful planning.",
+  "She works in a large company.","He applied for a new job.","The manager organized a meeting.","We need to finish the project on time.","The office is located in the city center.","She has experience in customer service.","He is responsible for training new workers.","The team shared its ideas during the meeting.","Good communication is important at work.","I want to find a job that I enjoy.","The company provides training for employees.","She arrived early for the interview.","He answered the questions confidently.","The shop needs more workers on weekends.","We discussed ways to improve our service.","The customer asked for more information.","She works from home twice a week.","The job requires basic computer skills.","He saved money for his future.","The company introduced a new product.","People should respect each other's opinions.","The community organized a local event.","Volunteers helped clean the park.","She donated clothes to people in need.","The government built a new hospital.","Many families depend on public services.","The organization supports young people.","He learned how to manage his time.","We should help people who face difficulties.","The meeting ended earlier than expected.","She received an email from her manager.","The workers completed the task together.","He wants to develop new skills.","The company has offices in several countries.","She made a difficult decision.","The local library provides free resources.","People can learn from different experiences.","The team faced a serious challenge.","He accepted responsibility for his mistake.","She explained her plan to the group.","The service is available to everyone.","We need to find a practical solution.","The project requires cooperation.","The company offers flexible working hours.","He gained confidence through experience.","The community needs a safe public space.","She is looking for a better opportunity.","Technology has changed the way people work.","A good leader listens to others.","Working together can make a difference.",
+  "I use my phone to check messages.","The computer needs a new battery.","She searched for information online.","He downloaded an app to learn English.","The internet makes communication easier.","We watched a video about science.","The website provides useful information.","She forgot her password again.","He sent the document by email.","The screen is too bright at night.","Online classes can save travel time.","I use a dictionary to check spelling.","The device is easy to operate.","She took a picture with her camera.","He prefers reading electronic books.","The software helps students organize notes.","We should protect our personal information.","The news spread quickly online.","The video explains how the machine works.","She uses technology to improve her studies.","The printer is not working properly.","He saved the file on his computer.","The app reminds me to exercise.","Social media helps friends stay in touch.","Some information online may be incorrect.","We need to check the source carefully.","The machine can complete simple tasks.","She learned to use a new program.","He spends too much time playing games.","The internet connection is slow today.","Digital tools can make learning more convenient.","The teacher shared the material online.","I turned down the volume of the video.","The website is available in several languages.","She recorded her voice on her phone.","He charged his laptop before class.","Technology can help people solve problems.","The device allows users to take notes.","We discussed the advantages of online learning.","The article was published yesterday.","She prefers watching movies at home.","He repaired the broken computer.","The camera takes clear pictures.","Online shopping is popular among young people.","We should use technology responsibly.","The program collects information from users.","She learned a new skill through an online course.","The company developed a useful tool.","Technology continues to change our lives.","It is important to balance screen time with other activities.",
+  "The river flows through the city.","Many animals live in the forest.","The weather is getting warmer.","We should save water at home.","The park is full of green trees.","Plastic waste can harm animals.","She planted flowers in the garden.","The air is fresh in the mountains.","The storm damaged several houses.","We need to protect the environment.","The lake is a popular place for fishing.","Some birds fly south in winter.","The soil was dry after several hot days.","People should recycle paper and glass.","The forest provides a home for wildlife.","The beach was covered with rubbish.","Heavy rain caused problems on the roads.","The sun rises in the east.","Plants need sunlight and water to grow.","The temperature dropped during the night.","We collected rubbish near the river.","The city has several beautiful parks.","Air pollution affects people's health.","The farmer grows vegetables in the field.","The wind was strong near the coast.","The mountain is difficult to climb.","Many insects are active in summer.","The ocean covers much of the Earth.","The government encourages people to recycle.","We can reduce waste by using fewer plastic bags.","The flowers bloom in spring.","The weather forecast predicts rain tomorrow.","Some animals are in danger of disappearing.","The forest fire destroyed many trees.","Clean energy can reduce pollution.","The children learned about nature at school.","The garden attracts butterflies and birds.","We should turn off unused electrical devices.","The village depends on water from the river.","The climate affects the way people live.","The snow began to melt in the afternoon.","The island has a wide variety of plants.","The farmer checked the weather before planting.","The city needs more green spaces.","People can walk or cycle instead of driving.","The natural landscape attracts many visitors.","The sea level is rising in some areas.","Protecting wildlife requires long-term effort.","Small changes can help reduce waste.","Everyone can take action to protect nature.",
+  "Music helps me relax after school.","She enjoys reading novels in her free time.","The museum displays old paintings.","He plays the guitar every weekend.","We watched a film at the cinema.","The festival attracts many visitors.","She learned to cook a traditional dish.","The library has a collection of history books.","He likes listening to popular music.","The concert lasted for two hours.","We celebrated the holiday with our family.","The story describes a young person's adventure.","She joined a photography club.","The artist painted a picture of the sea.","He enjoys learning about different cultures.","The film was based on a true story.","We visited an art exhibition.","The book has an interesting ending.","She practices the piano every afternoon.","The theater is located near the park.","He spent his holiday reading and relaxing.","The traditional dance is popular in the village.","We invited our friends to the party.","The singer has a beautiful voice.","She made a handmade gift for her mother.","The audience enjoyed the performance.","He prefers action movies to comedies.","The festival is held every year.","We learned about local customs.","The children listened to a story.","She is interested in modern art.","The writer published a new book.","He bought tickets for the concert.","The museum explains the history of the city.","We played board games after dinner.","The film made me think about friendship.","She enjoys visiting historical buildings.","The band performed several famous songs.","He learned a lot from the documentary.","The restaurant serves traditional food.","We spent the weekend with our friends.","The painting shows a peaceful countryside.","She chose a book about animals.","The hobby gives him a chance to relax.","The event brings people together.","He enjoys creating things with his hands.","The story teaches an important lesson.","Different cultures have different traditions.","Creative activities can reduce stress.","Hobbies help people enjoy their free time.",
+  "I agree with this idea for two reasons.","There are several advantages to this approach.","The main reason is that it saves time.","For example, students can study at home.","This means that people have more choices.","However, this method also has disadvantages.","In addition, it can reduce costs.","As a result, students may feel more confident.","I prefer this option because it is convenient.","Both choices have their own benefits.","It depends on the needs of each person.","Some people enjoy working alone.","Others prefer working in a group.","We should consider the possible risks.","One important factor is the cost.","Another factor is the amount of time needed.","This experience taught me a useful lesson.","Although the task was difficult, I finished it.","If we practice regularly, we can improve.","People can save money by planning ahead.","This gives students a chance to learn.","It is easier to focus in a quiet room.","The problem can be solved in different ways.","We need to understand the cause of the problem.","A good example is my own experience.","This can lead to better results.","There is no single answer to this question.","In my opinion, education is very important.","I believe that everyone should have a choice.","The situation may change in the future.","Compared with driving, walking is cheaper.","Instead of buying new things, we can reuse old ones.","The more we practice, the better we become.","People who exercise regularly may feel healthier.","This is a useful way to develop new skills.","We can learn from people with different opinions.","It is necessary to make a clear plan.","The decision should be based on reliable information.","One possible solution is to provide more support.","This allows people to manage their time better.","The benefits are greater in some situations.","We should not ignore the disadvantages.","For this reason, I support the idea.","In the long run, small habits can make a difference.","The experience helped me become more independent.","I would choose the option that fits my needs.","It is important to find a balance.","Both methods can be effective in different situations.","Overall, I think the advantages are clear.","To conclude, we should make a careful decision."
+];
+
+const E = [
+  {"title":"图片描述 · 公园场景","sample":"A family is spending time in a park. Two children are playing on the grass, and their parents are sitting nearby. There are several trees in the background. Everyone seems relaxed and happy.","hint":"词汇替换参考：family → students; park → beach; playing → walking","prompt":"Describe people at a beach."},
+  {"title":"图片描述 · 室内学习","sample":"The picture shows a student sitting at a desk. She is reading a book and taking notes. There is a laptop next to her. She seems to be preparing for an exam.","hint":"词汇替换参考：student → worker; book → document; exam → meeting","prompt":"Describe a person working in an office."},
+  {"title":"图片描述 · 繁忙街道","sample":"Several people are walking along a busy street. A man is carrying a shopping bag, while a woman is waiting near a bus stop. There are tall buildings behind them. The street looks crowded.","hint":"词汇替换参考：street → station; shopping bag → suitcase; bus stop → ticket office","prompt":"Describe a busy train station."},
+  {"title":"图片描述 · 户外运动","sample":"Two boys are playing basketball on an outdoor court. One boy is holding the ball, and the other is trying to stop him. The weather looks sunny. They seem to be enjoying the game.","hint":"词汇替换参考：basketball → football; court → field; holding → kicking","prompt":"Describe children playing football."},
+  {"title":"观点表达 · 运动习惯","sample":"I think students should exercise regularly. The main reason is that exercise helps them stay healthy and reduce stress. For example, after a long day at school, students can play basketball with their friends. This helps them relax and sleep better. Exercise also teaches them how to work with others. Overall, regular exercise is a useful habit for students.","hint":"词汇替换参考：exercise → reading; reduce stress → learn new things; basketball → novels","prompt":"Should students read every day?"},
+  {"title":"二选一 · 学习方式","sample":"I prefer studying with classmates rather than studying alone. First, we can share ideas and help each other understand difficult questions. For example, if I do not understand a math problem, my friend can explain it to me. Also, studying together makes learning more enjoyable. However, I sometimes study alone when I need a quiet place. Overall, both methods are useful, but I prefer group study.","hint":"词汇替换参考：studying with classmates → working in a team; math problem → difficult task","prompt":"Do you prefer working alone or in a team?"},
+  {"title":"个人经历 · 失败与成长","sample":"Last year, I lost an important tennis match. I felt disappointed because I had practiced hard. After the match, I watched a video of my performance and talked to my coach. I found several mistakes and practiced those skills again. In my next match, I played much better. This experience taught me that failure can help me improve if I learn from my mistakes.","hint":"词汇替换参考：tennis match → exam; coach → teacher; skills → difficult questions","prompt":"Describe a time you did badly on a test."},
+  {"title":"地点描述 · 喜欢的场所","sample":"My favorite place is a park near my home. It has many trees, a small lake and a large sports area. I often go there with my friends on weekends. We play football or walk around the lake. I like this place because it is quiet and I can relax after studying. It is also a good place to spend time with my friends.","hint":"词汇替换参考：park → library; sports area → reading room; play football → read books","prompt":"Describe your favorite place to study."},
+  {"title":"利弊分析 · 在线学习与科技","sample":"Online learning has both advantages and disadvantages. On the one hand, students can study at home and save travel time. They can also watch recorded lessons again if they do not understand something. On the other hand, it is easy to lose focus when using a computer. For example, some students may play games during class. I think online learning is useful if students manage their time well.","hint":"词汇替换参考：online learning → social media; recorded lessons → useful videos; play games → watch videos for too long","prompt":"Discuss the advantages and disadvantages of social media."},
+  {"title":"解决方案 · 社区环保","sample":"I think schools can do several things to protect the environment. First, they can encourage students to use less plastic. For example, students can bring their own water bottles instead of buying drinks in plastic bottles. Second, schools can organize activities to collect rubbish in local parks. These activities help students develop good habits. If everyone takes small actions, we can make our environment cleaner.","hint":"词汇替换参考：schools → communities; use less plastic → save energy; water bottles → reusable bags","prompt":"How can people reduce waste in their community?"}
+];
+
+const U = [
+  "校园与学习","日常生活","人物与图片描述","健康与运动","旅行与交通",
+  "工作与社会","科技与媒体","自然与环境","文化与休闲","观点与逻辑连接"
+];
+
+const KEY = "det-self-study-v2";
+const todayStr = () => new Date().toISOString().slice(0, 10);
+const fresh = () => ({
+  draft: {},
+  done: {},
+  wrong: {},
+  pos: { copy: 0, gap: 0, paragraph: 0, writing: 0, review: 0 },
+  mode: "copy",
+  phase: 0,
+  streak: 0,
+  dailyDate: todayStr(),
+  dailyCount: 0
+});
+
+let state = fresh();
+try {
+  const v = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("det-self-study-v1"));
+  if (v && v.draft && v.done && v.wrong && v.pos) {
+    state = { ...fresh(), ...v };
+    if (state.dailyDate !== todayStr()) {
+      state.dailyDate = todayStr();
+      state.dailyCount = 0;
+    }
+  }
+} catch (e) {}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = s => String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+const words = s => norm(s).split(" ").filter(Boolean);
+
+let timer = null, deadline = 0, elapsedStart = 0;
+let ctx = null; // 修复原版 strict mode 下未声明 ctx 导致页面白屏报错的致命 Bug
+let isQuestionPassed = false;
+
+// 多邻国风格音效合成器
+function playTone(type) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ac = new AudioCtx();
+    const now = ac.currentTime;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    if (type === "good") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      osc.frequency.setValueAtTime(783.99, now + 0.18);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.start(now);
+      osc.stop(now + 0.38);
+    } else {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.setValueAtTime(175, now + 0.12);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now);
+      osc.stop(now + 0.28);
+    }
+  } catch (e) {}
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch (e) {
+    $("storage-tip").textContent = "浏览器限制本地存储，建议随时点击右上角「导出进度」备份。";
+  }
+  stats();
+}
+
+function stats() {
+  const count = m => Object.keys(state.done).filter(k => k.startsWith(m + ":")).length;
+  const wrongCount = Object.keys(state.wrong).length;
+  const daily = state.dailyCount || 0;
+
+  $("today-txt").textContent = `${daily}/25 题`;
+  $("bar").style.width = Math.min(100, (daily / 25) * 100) + "%";
+  $("streak-num").textContent = state.streak || 0;
+
+  const badge = $("wrong-badge");
+  badge.hidden = wrongCount === 0;
+  badge.textContent = wrongCount;
+
+  $("stats").innerHTML = `
+    <div class="stat-box"><strong>${count("copy")}/500</strong><span>句子临摹</span></div>
+    <div class="stat-box"><strong>${count("gap")}/500</strong><span>句子填空</span></div>
+    <div class="stat-box"><strong>${count("paragraph")}/10</strong><span>段落填空</span></div>
+    <div class="stat-box"><strong>${count("writing")}/30</strong><span>写作步骤</span></div>
+    <div class="stat-box ${wrongCount ? 'has-wrong' : ''}"><strong>${wrongCount}</strong><span>待复习错题</span></div>
+  `;
+}
+
+function blanks(s, n) {
+  let a = s.match(/[A-Za-z]+(?:'[A-Za-z]+)?|[^A-Za-z]+/g) || [];
+  let candidates = a.map((v, i) => ({ v, i })).filter(x => /^[A-Za-z]{5,}$/.test(x.v));
+  if (!candidates.length) candidates = a.map((v, i) => ({ v, i })).filter(x => /^[A-Za-z]{3,}$/.test(x.v));
+  candidates.sort((x, y) => y.v.length - x.v.length || x.i - y.i);
+  let chosen = candidates.slice(0, n).sort((x, y) => x.i - y.i);
+  chosen.forEach(x => a[x.i] = x.v.slice(0, 2) + "_".repeat(x.v.length - 2));
+  return {
+    prompt: a.join(""),
+    answer: chosen.map(x => x.v).join(" ")
+  };
+}
+
+function stopTimer() {
+  clearInterval(timer);
+  timer = null;
+}
+
+function resetDrawer() {
+  isQuestionPassed = false;
+  const drawer = $("drawer");
+  drawer.className = "feedback-drawer";
+  $("feedback-area").innerHTML = `<span class="muted">先求拼写与标点准确，再逐步提速 · 按 <strong>Enter</strong> 快速检查</span>`;
+  const checkBtn = $("check");
+  checkBtn.className = "duo-green main-cta";
+  checkBtn.textContent = ctx && ctx.free ? "保存本次写作" : "检查答案";
+}
+
+function render() {
+  stopTimer();
+  const m = state.mode;
+  let reviewKeys = Object.keys(state.wrong);
+  let total = m === "review" ? reviewKeys.length : (m === "writing" || m === "paragraph" ? 10 : 500);
+  let i = Math.max(0, Math.min(total - 1, state.pos[m] || 0));
+  state.pos[m] = i;
+
+  document.querySelectorAll("[data-mode]").forEach(b => {
+    b.classList.toggle("duo-tab-active", b.dataset.mode === m);
+  });
+
+  if (!total) {
+    ctx = null;
+    resetDrawer();
+    $("check").disabled = true;
+    $("prev").disabled = true;
+    $("next").disabled = true;
+    $("work").innerHTML = `
+      <div style="text-align:center;padding:30px 10px">
+        <div style="font-size:48px;margin-bottom:10px">🎉</div>
+        <h2 style="margin:0 0 8px 0">错题本已清空！</h2>
+        <p class="muted">太棒了！你在其他练习中答错的题目会自动收集到这里供针对性复习。</p>
+      </div>`;
+    return;
+  }
+
+  $("check").disabled = false;
+  $("prev").disabled = (i === 0);
+  $("next").disabled = (i >= total - 1);
+
+  let key = m + ":" + i;
+  let taskLabel = "", unitTitle = "", prompt = "", answer = "", speakText = "", hint = "";
+  let phase = state.phase || 0, limit = 0, free = false;
+
+  if (m === "review") {
+    key = reviewKeys[i];
+    const item = state.wrong[key];
+    unitTitle = "错题强化复习";
+    taskLabel = "纠正此前出错的句子或填空";
+    prompt = item.prompt;
+    answer = item.answer;
+    speakText = item.speakText || item.answer;
+  } else if (m === "copy") {
+    unitTitle = `Unit ${Math.floor(i / 50) + 1} · ${U[Math.floor(i / 50)]}`;
+    taskLabel = "听读并精准临摹下方句子";
+    prompt = S[i];
+    answer = S[i];
+    speakText = S[i];
+  } else if (m === "gap") {
+    unitTitle = `Unit ${Math.floor(i / 50) + 1} · ${U[Math.floor(i / 50)]}`;
+    taskLabel = "听完整句，补全缺失的完整单词";
+    let b = blanks(S[i], 1);
+    prompt = b.prompt;
+    answer = b.answer;
+    speakText = S[i]; // 修复原版朗读下划线乱码的问题，朗读完整原句！
+    hint = "提示：请在下方输入完整的英文单词（例如输入 student，而不是只输入 udent）。";
+  } else if (m === "paragraph") {
+    unitTitle = E[i].title;
+    taskLabel = "阅读段落，按顺序写出 5 个空缺单词";
+    let b = blanks(E[i].sample, 5);
+    prompt = b.prompt;
+    answer = b.answer;
+    speakText = E[i].sample; // 修复为朗读完整段落
+    hint = "提示：请按空格先后顺序输入 5 个完整单词，单词之间用空格隔开。";
+  } else {
+    let e = E[i];
+    unitTitle = e.title;
+    key += ":" + phase;
+    taskLabel = phase === 0 ? "第 1 步：通读并临摹高分范文" : (phase === 1 ? "第 2 步：遮住范文，凭记忆脱稿复写" : "第 3 步：模仿句式结构完成主题迁移");
+    prompt = phase === 0 ? e.sample : (phase === 1 ? "🙈 范文已隐藏！请凭记忆默写刚才的段落（忘词可点右上角「查看提示」）。" : e.prompt);
+    answer = phase < 2 ? e.sample : "";
+    speakText = phase === 1 ? "" : e.sample;
+    hint = phase === 2 ? e.hint : "";
+    limit = i < 4 ? 60 : 300;
+    free = phase === 2;
+  }
+
+  ctx = { m, key, prompt, answer, speakText, free, i, total, limit };
+  elapsedStart = Date.now();
+  resetDrawer();
+
+  const isDone = !!state.done[key];
+
+  $("work").innerHTML = `
+    <div class="work-header">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="unit-tag">${esc(unitTitle)}</span>
+        ${isDone ? '<span style="color:var(--green-dark);font-weight:900;font-size:13px">✅ 已掌握</span>' : ''}
+      </div>
+      <div class="jump-controls">
+        ${(m === "copy" || m === "gap") ? `
+          <select id="unit" title="切换学习单元">
+            ${U.map((u, j) => `<option value="${j}" ${Math.floor(i / 50) === j ? 'selected' : ''}>Unit ${j + 1} · ${u}</option>`).join("")}
+          </select>` : ''}
+        <span class="muted">${i + 1} / ${total}</span>
+        <input id="jump" type="number" min="1" max="${total}" value="${i + 1}" style="width:68px" title="输入题号">
+        <button id="go" class="btn-sm">跳转</button>
+      </div>
+    </div>
+
+    <div class="task-instruction">
+      <span>${esc(taskLabel)}</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="reveal" class="btn-sm">💡 查看参考</button>
+        ${limit ? `<button id="start" class="btn-sm duo-blue">⏱️ 计时</button><span id="clock">${Math.floor(limit / 60)}:00</span>` : ''}
+      </div>
+    </div>
+
+    ${m === "writing" ? `
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+        ${["1. 范文临摹", "2. 脱稿复写", "3. 主题迁移"].map((p, j) => `
+          <button data-phase="${j}" class="btn-sm ${phase === j ? 'duo-tab-active' : ''}">${p}</button>
+        `).join("")}
+      </div>` : ''}
+
+    <div class="prompt-area">
+      ${speakText ? `<button id="speak" class="speak-btn duo-blue" title="点击朗读英文">🔊</button>` : ''}
+      <div class="speech-bubble" id="prompt">${esc(prompt)}</div>
+    </div>
+
+    ${hint ? `<div class="hint-banner">${esc(hint)}</div>` : ''}
+    <div id="reference" class="ref-box" hidden></div>
+
+    <textarea id="input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="${free ? '在这里用英文写出你的段落（推荐 40–70 词）...' : '在这里输入英文答案...'}"></textarea>
+
+    <div class="input-footer">
+      <span id="wc" class="muted">0 词</span>
+      <button id="clear" class="btn-sm">清空重写</button>
+    </div>
+  `;
+
+  const inputEl = $("input");
+  inputEl.value = state.draft[key] || "";
+
+  const updateWc = () => {
+    $("wc").textContent = words(inputEl.value).length + " 词";
+  };
+  updateWc();
+
+  inputEl.oninput = () => {
+    state.draft[key] = inputEl.value;
+    updateWc();
+    if (isQuestionPassed) resetDrawer();
+    save();
+  };
+
+  // 键盘快捷操作支持
+  inputEl.onkeydown = e => {
+    if (e.key === "Enter") {
+      if (m === "writing" || m === "paragraph") {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          $("check").click();
+        }
+      } else if (!e.shiftKey) {
+        e.preventDefault();
+        $("check").click();
+      }
+    }
+  };
+
+  $("clear").onclick = () => {
+    inputEl.value = "";
+    inputEl.oninput();
+    resetDrawer();
+    inputEl.focus();
+  };
+
+  $("go").onclick = () => {
+    state.pos[m] = Math.max(0, Math.min(total - 1, (Number($("jump").value) || 1) - 1));
+    save();
+    render();
+  };
+
+  if ($("unit")) {
+    $("unit").onchange = () => {
+      state.pos[m] = Number($("unit").value) * 50;
+      save();
+      render();
+    };
+  }
+
+  document.querySelectorAll("[data-phase]").forEach(b => {
+    b.onclick = () => {
+      state.phase = Number(b.dataset.phase);
+      save();
+      render();
+    };
+  });
+
+  $("reveal").onclick = () => {
+    const ref = $("reference");
+    ref.hidden = !ref.hidden;
+    ref.textContent = "参考内容：\n" + (answer || E[i].sample);
+  };
+
+  if ($("speak")) {
+    $("speak").onclick = () => {
+      if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(speakText);
+        u.lang = "en-US";
+        u.rate = 0.88;
+        speechSynthesis.speak(u);
+      } else {
+        alert("当前浏览器不支持语音朗读功能。");
+      }
+    };
+  }
+
+  if (limit && $("start")) {
+    $("start").onclick = () => {
+      stopTimer();
+      deadline = Date.now() + limit * 1000;
+      timer = setInterval(() => {
+        const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        $("clock").textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+        if (!left) {
+          stopTimer();
+          playTone("bad");
+          $("feedback-area").innerHTML = `<div class="feedback-title" style="color:var(--orange)">⏰ 倒计时结束！请检查拼写并保存。</div>`;
+        }
+      }, 200);
+    };
+  }
+
+  inputEl.focus();
+  stats();
+}
+
+// 逐词对比生成高亮HTML
+function buildDiffHtml(expectedStr, userStr) {
+  const expWords = expectedStr.trim().split(/\s+/);
+  const usrWords = userStr.trim().split(/\s+/);
+  const maxLen = Math.max(expWords.length, usrWords.length);
+  let html = '<div class="diff-tokens">';
+  for (let idx = 0; idx < maxLen; idx++) {
+    const ew = expWords[idx] || "";
+    const uw = usrWords[idx] || "";
+    if (norm(ew) === norm(uw) && ew !== "") {
+      html += `<span class="tok tok-ok">${esc(ew)}</span>`;
+    } else {
+      if (uw) html += `<span class="tok tok-err">${esc(uw)}</span>`;
+      if (ew) html += `<span class="tok tok-fix">${esc(ew)}</span>`;
+    }
+  }
+  html += '</div>';
+  return html;
+}
+
+$("check").onclick = () => {
+  if (!ctx) return;
+
+  // 如果本题已经通过，点击底部主按钮直接进入下一题（多邻国核心体验）
+  if (isQuestionPassed) {
+    if (ctx.i < ctx.total - 1) {
+      move(1);
+    } else {
+      resetDrawer();
+      $("feedback-area").innerHTML = `<div class="feedback-title" style="color:var(--green-dark)">🏆 恭喜完成本组全部练习！</div>`;
+    }
+    return;
+  }
+
+  const v = $("input").value.trim();
+  if (!v) {
+    $("feedback-area").innerHTML = `<div class="feedback-title" style="color:var(--orange)">✏️ 请先输入你的英文答案</div>`;
+    $("input").focus();
+    return;
+  }
+
+  const ok = ctx.free || norm(v) === norm(ctx.answer);
+  const drawer = $("drawer");
+  const checkBtn = $("check");
+
+  if (ok) {
+    playTone("good");
+    isQuestionPassed = true;
+    const wasNew = !state.done[ctx.key];
+    state.done[ctx.key] = true;
+    delete state.wrong[ctx.key];
+
+    state.streak = (state.streak || 0) + 1;
+    if (wasNew) {
+      if (state.dailyDate !== todayStr()) {
+        state.dailyDate = todayStr();
+        state.dailyCount = 0;
+      }
+      state.dailyCount = (state.dailyCount || 0) + 1;
+    }
+
+    drawer.className = "feedback-drawer state-good";
+    const wpm = Math.round(words(v).length / Math.max(0.05, (Date.now() - elapsedStart) / 60000));
+    const subText = ctx.free
+      ? `共 ${words(v).length} 词，已自动存档！请自查主谓一致、时态与拼写。`
+      : (ctx.m === "copy" ? `太棒了！本次输入速度约 ${wpm} 词/分钟` : `完全正确！继续保持这个节奏`);
+
+    $("feedback-area").innerHTML = `
+      <div class="feedback-title">✅ 回答正确！</div>
+      <div style="font-size:14px;font-weight:700;color:var(--green-dark)">${subText}</div>
+    `;
+    checkBtn.className = "duo-green main-cta";
+    checkBtn.textContent = ctx.i < ctx.total - 1 ? "继续下一题 →" : "完成本组 🎉";
+  } else {
+    playTone("bad");
+    state.streak = 0;
+    state.wrong[ctx.key] = {
+      prompt: ctx.m === "writing" ? E[ctx.i].sample : ctx.prompt,
+      answer: ctx.answer,
+      speakText: ctx.speakText
+    };
+
+    drawer.className = "feedback-drawer state-bad";
+    $("feedback-area").innerHTML = `
+      <div class="feedback-title">❌ 再核对一下细节（红色为误写，白框为正确词）：</div>
+      ${buildDiffHtml(ctx.answer, v)}
+    `;
+    checkBtn.className = "duo-red main-cta";
+    checkBtn.textContent = "重新检查";
+  }
+
+  save();
+};
+
+function move(d) {
+  const m = state.mode;
+  const total = m === "review" ? Object.keys(state.wrong).length : (m === "writing" || m === "paragraph" ? 10 : 500);
+  state.pos[m] = Math.max(0, Math.min(Math.max(0, total - 1), (state.pos[m] || 0) + d));
+  save();
+  render();
+}
+
+$("prev").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+
+document.querySelectorAll("[data-mode]").forEach(b => {
+  b.onclick = () => {
+    state.mode = b.dataset.mode;
+    save();
+    render();
+  };
+});
+
+$("export").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+  a.download = `det-progress-${todayStr()}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+$("import").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  try {
+    const v = JSON.parse(await e.target.files[0].text());
+    if (!v.draft || !v.done || !v.wrong || !v.pos || !["copy", "gap", "paragraph", "writing", "review"].includes(v.mode)) {
+      throw Error();
+    }
+    state = { ...fresh(), ...v };
+    save();
+    render();
+    alert("进度导入成功！");
+  } catch (err) {
+    alert("无法读取进度文件，请确认选择的是正确的 JSON 备份文件。");
+  }
+  e.target.value = "";
+};
+
+$("reset").onclick = () => {
+  if (confirm("确定清空所有练习记录和错题本？建议先点击「导出进度」备份。")) {
+    state = fresh();
+    save();
+    render();
+  }
+};
+
+render();
+</script>
+</body>
+</html>
